@@ -1,7 +1,19 @@
 # UAM: Unified-Action-Model
 
-
 <!-- This repository contains the UAM implementation for vision-language-action training and evaluation. Building on top of released Bagel, UAM keeps the pretrained VLM backbone and adds an action-oriented dorsal branch trained with visual dynamics prediction and action flow matching. -->
+
+<p>
+  <a href="https://scholar.google.com/citations?user=6is33pIAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener">Jianke Zhang<sup>*1</sup></a>,
+  Yuanfei Luo<sup>*2</sup>,
+  <a href="https://scholar.google.com/citations?user=WamdPtwAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener">Yucheng Hu<sup>*1</sup></a>,
+  <a href="https://scholar.google.com/citations?user=ziGzPNgAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener">Xiaoyu Chen<sup>1</sup></a>,
+  <a href="https://scholar.google.com/citations?user=rBeZZPMAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener">Yanjiang Guo<sup>1</sup></a>,
+  Ziyang Liu<sup>2</sup>,
+  Hongbin Xu<sup>2</sup>,
+  Tian Lan<sup>2</sup>,
+  Jianyu Chen<sup>1,S</sup>
+</p>
+<p><sup>1</sup>Tsinghua University &middot; <sup>2</sup>ByteDance Seed</p>
 
 Project page: [https://cladernyjorn.github.io/Unified-Action-Model.github.io/](https://cladernyjorn.github.io/Unified-Action-Model.github.io/)
 
@@ -231,9 +243,9 @@ print(answer)
 
 UAM is built on top of the released BAGEL model and codebase. We sincerely thank the BAGEL authors for releasing a strong open-source foundation for unified multimodal modeling. We also thank the VLMEvalKit project for providing a convenient evaluation toolkit for multimodal language/VQA benchmarks. -->
 
-<!-- ## Citation
+## Citation
 
-If you find this code useful, please cite both UAM and BAGELVLA:
+If you find our paper useful, please cite both UAM and BAGELVLA:
 
 ```bibtex
 @article{zhang2026uam,
@@ -249,4 +261,4 @@ If you find this code useful, please cite both UAM and BAGELVLA:
   journal={arXiv preprint arXiv:2602.09849},
   year={2026}
 }
-``` -->
+```
