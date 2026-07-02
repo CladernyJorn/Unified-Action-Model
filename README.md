@@ -21,7 +21,7 @@ Paper: [UAM: A Dual-Stream Perspective on Forgetting in VLA Training](https://ar
 
 ## Code Release
 
-We plan to open-source the code in early June 2026. Please stay tuned, and feel free to watch and star this repository for updates.
+We plan to open-source the code later in 2026. Please stay tuned, and feel free to watch and star this repository for updates.
 
 ## Paper Overview
 
