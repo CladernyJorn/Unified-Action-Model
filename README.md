@@ -1,7 +1,5 @@
 # UAM: Unified-Action-Model
 
-<!-- This repository contains the UAM implementation for vision-language-action training and evaluation. Building on top of released Bagel, UAM keeps the pretrained VLM backbone and adds an action-oriented dorsal branch trained with visual dynamics prediction and action flow matching. -->
-
 <p>
   <a href="https://scholar.google.com/citations?user=6is33pIAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener">Jianke Zhang<sup>*1</sup></a>,
   Yuanfei Luo<sup>*2</sup>,
@@ -15,13 +13,13 @@
 </p>
 <p><sup>1</sup>Tsinghua University &middot; <sup>2</sup>ByteDance Seed</p>
 
+This repository contains the UAM implementation for vision-language-action training and evaluation. Building on top of released Bagel, UAM keeps the pretrained VLM backbone and adds an action-oriented dorsal branch trained with visual dynamics prediction and action flow matching.
+
 Project page: [https://cladernyjorn.github.io/Unified-Action-Model.github.io/](https://cladernyjorn.github.io/Unified-Action-Model.github.io/)
 
 Paper: [UAM: A Dual-Stream Perspective on Forgetting in VLA Training](https://arxiv.org/pdf/2605.15735)
 
-## Code Release
-
-We plan to open-source the code later in 2026. Please stay tuned, and feel free to watch and star this repository for updates.
+**Code license** · [CC BY-NC 4.0](LICENSE) · UAM contributions are for noncommercial use only. See [License](#license) for third-party terms.
 
 ## Paper Overview
 
@@ -49,9 +47,9 @@ The paper also evaluates whether the model retains general VLM ability after act
   <img src="media/vqa-score.png" width="72%" alt="UAM VQA and multimodal understanding results">
 </p>
 
-<!-- ## Code Scope
+## Code Scope
 
-This repository open-sources the pipeline code for training and testing UAM. General multimodal language/VQA evaluation is run through [vlmevalkit](https://github.com/open-compass/vlmevalkit) rather than reimplemented here.
+This repository contains the training and evaluation pipelines for UAM. General multimodal language/VQA evaluation is run through [vlmevalkit](https://github.com/open-compass/vlmevalkit) rather than reimplemented here.
 
 The released code path is intentionally narrowed to UAM robot training and testing:
 
@@ -73,7 +71,7 @@ The public configs are:
 - `data/configs/aloha_config.yaml`
 - `data/configs/robotwin_config.yaml`
 
-Dataset paths are set manually in [data/dataset_info.py](/Users/bytedance/Desktop/Freelunch/UAM-codes-public/data/dataset_info.py). Before training/evaluation, edit these constants directly:
+Dataset paths are set manually in [data/dataset_info.py](data/dataset_info.py). Before training/evaluation, edit these constants directly:
 
 ```python
 CALVIN_TRAIN_DIR = "/path/to/calvin/task_ABC_D/training"
@@ -99,7 +97,7 @@ The CALVIN loader expects the standard official folder layout, including the `la
 
 UAM code supports the official RoboTwin data format directly. The only extra file required by this training code is a content index that lists each episode hdf5 file and its corresponding instruction file.
 
-The index format follows [Robotwin_subset/robotwin_16_subset.jsonl](/Users/bytedance/Desktop/Freelunch/UAM-codes-public/Robotwin_subset/robotwin_16_subset.jsonl). Despite the `.jsonl` suffix, the loader reads it with `json.load`, so the file should be a JSON list:
+The index format follows [Robotwin_subset/robotwin_16_subset.jsonl](Robotwin_subset/robotwin_16_subset.jsonl). Despite the `.jsonl` suffix, the loader reads it with `json.load`, so the file should be a JSON list:
 
 ```json
 [
@@ -114,14 +112,17 @@ The index format follows [Robotwin_subset/robotwin_16_subset.jsonl](/Users/byted
 ]
 ```
 
-Then point `ROBOTWIN_JSONL` in `data/dataset_info.py` to that index file. The bundled `Robotwin_subset/robotwin_16_subset.jsonl` is kept as a 16-task example/index template; update its paths to match your local RoboTwin data root before training.
+Then point `ROBOTWIN_JSONL` in `data/dataset_info.py` to that index file. The bundled `Robotwin_subset/robotwin_16_subset.jsonl` contains two example entries. Replace them with paths for your local RoboTwin episodes before training.
 
 ## Training
 
-Install first:
+Run the commands below from the repository root. The dataset loaders require `h5py`, and the model imports `flash_attn`. Use a FlashAttention build compatible with your PyTorch and CUDA environment.
 
 ```bash
 pip install -r requirements.txt
+pip install h5py
+pip install flash-attn --no-build-isolation
+export PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}"
 ```
 
 Pass the pretrained base model path explicitly, then choose a task:
@@ -155,7 +156,7 @@ The single-step inference scripts and evaluation wrappers can use the converted 
 
 ## Single-Step Inference
 
-`infz_aloha_act.py` is kept as the single-step inference demo. By default, it runs Visual-Question-Answering and open-loop action inference and future-image prediction from `samples/vqa-case`  and `samples/action-case`:
+`infz_aloha_act.py` is kept as the single-step inference demo. By default, it runs Visual-Question-Answering and open-loop action inference and future-image prediction from `samples/VQA-case` and `samples/action-case`:
 
 ```bash
 python infz_aloha_act.py /path/to/checkpoint/model_bf16.safetensors \
@@ -170,12 +171,12 @@ python infz_aloha_act.py /path/to/checkpoint/model_bf16.safetensors \
   --test_sample_dir /path/to/action-case
 ```
 
-For VQA sanity checks, enable `--vqa`. The default VQA case directory is `samples/VQA-case`; override it with `--vqa_json_dir` if needed:
+VQA runs by default. The current `--vqa` flag skips these checks. To use a different VQA directory, pass `--vqa_json_dir` as shown below.
 
 ```bash
 python infz_aloha_act.py /path/to/checkpoint/model_bf16.safetensors \
   --basemodel_dir /path/to/BAGEL-7B-MoT \
-  --vqa --vqa_json_dir /path/to/vqa-case
+  --vqa_json_dir /path/to/vqa-case
 ```
 
 The script loads UAM through `inferencer_uam.py`.
@@ -184,7 +185,7 @@ The script loads UAM through `inferencer_uam.py`.
 
 ### CALVIN ABC-D
 
-Install the official CALVIN benchmark first: [mees/calvin](https://github.com/mees/calvin). After CALVIN and its task data are ready, use `eval/eval_ckpts.py` to batch-evaluate checkpoints on the ABC-D task setting.
+Install the official CALVIN benchmark first: [mees/calvin](https://github.com/mees/calvin). The evaluation scripts also import `hydra-core`, `omegaconf`, `termcolor`, and `scikit-image`. After CALVIN and its task data are ready, use `eval/eval_ckpts.py` to batch-evaluate checkpoints on the ABC-D task setting.
 
 Evaluate one or more checkpoints:
 
@@ -233,7 +234,7 @@ print(answer)
 ```
 
 
-## Path Rules (No Environment Variables)
+## Dataset and Model Paths
 
 - Dataset paths: edit `data/dataset_info.py` directly.
 - Checkpoint paths: always pass via command-line arguments (e.g. `ckpt_path`, `--ckpt_path`).
@@ -241,11 +242,23 @@ print(answer)
 
 ## Acknowledgements
 
-UAM is built on top of the released BAGEL model and codebase. We sincerely thank the BAGEL authors for releasing a strong open-source foundation for unified multimodal modeling. We also thank the VLMEvalKit project for providing a convenient evaluation toolkit for multimodal language/VQA benchmarks. -->
+UAM is built on top of the released BAGEL model and codebase. We sincerely thank the BAGEL authors for releasing a strong open-source foundation for unified multimodal modeling. We also thank the VLMEvalKit project for providing a convenient evaluation toolkit for multimodal language/VQA benchmarks.
+
+## License
+
+The UAM authors release their original code and their modifications to Apache-licensed code under the [Creative Commons Attribution-NonCommercial 4.0 International License](LICENSE). You may share and adapt these contributions for noncommercial purposes. When sharing, credit the UAM authors, link to [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), retain applicable notices, and indicate any changes. Commercial use requires separate permission from the relevant rights holders.
+
+Third-party material retains its own terms.
+
+- [BAGEL](https://github.com/ByteDance-Seed/Bagel) and other upstream code marked Apache-2.0 remain under the [Apache License 2.0](LICENSES/Apache-2.0.txt). In files with both licenses, CC BY-NC 4.0 applies to the UAM modifications.
+- [data/video_utils.py](data/video_utils.py) retains its [MIT license](LICENSES/MIT.txt).
+- [modeling_utils.py](modeling/uam/modeling_utils.py) and [refer.py](modeling/uam/refer.py) include code derived from [DiT](https://github.com/facebookresearch/DiT) under [CC BY-NC 4.0](LICENSE).
+
+This release does not change licenses already granted for earlier versions of the repository. External model weights and datasets are subject to their respective terms.
 
 ## Citation
 
-If you find our paper useful, please cite both UAM and BAGELVLA:
+If you find this code useful, please cite both UAM and BAGELVLA:
 
 ```bibtex
 @article{zhang2026uam,

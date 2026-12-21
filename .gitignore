@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# OS/editor
+.DS_Store
+.idea/
+.vscode/
+
+# Environments
+.env
+.venv/
+venv/
+env/
+
+# Training/evaluation outputs
+outputs/
+wandb/
+logs/
+eval/logs/
+checkpoints/
+*.log
+
+# Model weights and large generated artifacts
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.bin
+
+# Local datasets
+data/calvin/
+data/aloha/
+data/robotwin/

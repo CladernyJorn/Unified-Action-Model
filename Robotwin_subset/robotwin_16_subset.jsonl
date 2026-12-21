@@ -1,0 +1,10 @@
+[
+    {
+        "data_path": "/path/to/robotwin/task_name/demo_clean/data/episode0.hdf5",
+        "instruction_path": "/path/to/robotwin/task_name/demo_clean/instructions/episode0.json"
+    },
+    {
+        "data_path": "/path/to/robotwin/task_name/demo_clean/data/episode1.hdf5",
+        "instruction_path": "/path/to/robotwin/task_name/demo_clean/instructions/episode1.json"
+    }
+]

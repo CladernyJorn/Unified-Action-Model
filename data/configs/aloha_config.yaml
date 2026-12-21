@@ -1,0 +1,15 @@
+aloha_action:
+  dataset_names: 
+  - aloha
+  num_used_data: None
+  image_transform_args:
+    image_stride: 16
+    max_image_size: 256
+    min_image_size: 256
+  vit_image_transform_args:
+    image_stride: 14
+    max_image_size: 256
+    min_image_size: 256
+  weight: 2.0
+  is_mandatory: true
+  step: 24
